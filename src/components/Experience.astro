@@ -21,20 +21,25 @@ const { title, experiences } = Astro.props;
   aria-labelledby="experience-heading"
 >
   <div class="mx-auto max-w-5xl px-6">
-    <h2
-      id="experience-heading"
-      class="mb-12 border-b border-[var(--line)] pb-4 text-4xl font-semibold text-[var(--text)] md:text-5xl fade-in-up"
-    >
-      {title}
-    </h2>
+    <div class="mb-12 border-b border-[var(--line)] pb-4 reveal">
+      <p class="mb-2 text-xs font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">
+        01
+      </p>
+      <h2
+        id="experience-heading"
+        class="text-4xl font-semibold text-[var(--text)] md:text-5xl"
+      >
+        {title}
+      </h2>
+    </div>
 
     <div class="space-y-8">
       {
         experiences?.map((exp, index) => (
-          <div class="fade-in-up" style={`animation-delay: ${index * 100}ms`}>
+          <div class="reveal" style={`--reveal-delay: ${index * 100}ms`}>
             <div class="mb-2">
               <span
-                class={`inline-block rounded-sm px-2 py-1 text-xs font-medium uppercase tracking-[0.18em] ${index === 0 ? "bg-[color:color-mix(in_srgb,var(--accent)_10%,white)] text-[var(--accent)]" : "text-[var(--muted)]"}`}
+                class={`inline-block rounded-sm px-2 py-1 text-xs font-medium uppercase tracking-[0.18em] ${index === 0 ? "bg-[color:color-mix(in_srgb,var(--accent)_12%,transparent)] text-[var(--accent)]" : "text-[var(--muted)]"}`}
               >
                 {exp.period}
               </span>

@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import Analytics from "@vercel/analytics/astro";
+import Header from "../components/Header.astro";
 import { translations } from "../i18n/utils";
 
 interface Props {
@@ -12,6 +13,12 @@ interface Props {
 const { title, lang, description } = Astro.props;
 
 const t = translations[lang];
+
+const navItems = [
+  { href: "#about", label: t.nav.about },
+  { href: "#experience", label: t.nav.experience },
+  { href: "#projects", label: t.nav.projects },
+];
 
 const siteUrl = "https://ruben-delgado.dev";
 const currentUrl = Astro.url;
@@ -108,6 +115,21 @@ const structuredData = {
     <meta name="format-detection" content="telephone=no" />
     <meta name="theme-color" content="#f1f0ec" />
 
+    <!-- Theme init inline: aplica la clase antes del primer render (sin FOUC) -->
+    <script is:inline>
+      (() => {
+        document.documentElement.classList.add("js");
+        const stored = localStorage.getItem("theme");
+        const isDark = stored
+          ? stored === "dark"
+          : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", isDark);
+
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", isDark ? "#16130e" : "#f1f0ec");
+      })();
+    </script>
+
     <!-- Preconnect para Google Fonts (Core Web Vitals) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -162,11 +184,13 @@ const structuredData = {
     <!-- Skip Link for Accessibility -->
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[var(--accent)] focus:text-white focus:rounded-md focus:outline-none"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[var(--accent)] focus:text-[var(--on-accent)] focus:rounded-md focus:outline-none"
     >
       Skip to main content
     </a>
 
+
+    <Header name="Rubén Delgado" nav={navItems} lang={lang} />
 
     <main id="main-content" class="" tabindex="-1" role="main">
       <slot />
@@ -188,9 +212,68 @@ const structuredData = {
 
 <script>
   // Cursor spotlight
-  window.addEventListener('mousemove', (e) => {
-    document.documentElement.style.setProperty('--mouse-x', e.clientX + 'px');
-    document.documentElement.style.setProperty('--mouse-y', e.clientY + 'px');
+  window.addEventListener("mousemove", (e) => {
+    document.documentElement.style.setProperty("--mouse-x", e.clientX + "px");
+    document.documentElement.style.setProperty("--mouse-y", e.clientY + "px");
   });
 
+  // Scroll reveals — one-shot por elemento
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }
+  );
+
+  document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+  // Capítulo activo: la sección que ocupa el centro del viewport
+  const sections = Array.from(
+    document.querySelectorAll<HTMLElement>(".chapter-section")
+  );
+  const navLinks = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]")
+  );
+
+  const setActiveSection = () => {
+    const midpoint = window.scrollY + window.innerHeight / 2;
+    let active: HTMLElement | undefined = sections[0];
+
+    for (const section of sections) {
+      if (section.offsetTop <= midpoint) active = section;
+    }
+
+    for (const section of sections) {
+      section.dataset.active = String(section === active);
+    }
+
+    for (const link of navLinks) {
+      if (active && link.getAttribute("href") === `#${active.id}`) {
+        link.setAttribute("aria-current", "true");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    }
+  };
+
+  let ticking = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        setActiveSection();
+        ticking = false;
+      });
+    },
+    { passive: true }
+  );
+
+  setActiveSection();
 </script>

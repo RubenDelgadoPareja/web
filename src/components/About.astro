@@ -57,7 +57,7 @@ const getIcon = (name: string) => {
     <div class="flex flex-col gap-12 lg:flex-row lg:items-center lg:gap-20">
 
       <!-- Columna de texto -->
-      <div class="flex-1 min-w-0 fade-in-up">
+      <div class="flex-1 min-w-0 reveal">
 
         <p class="mb-3 text-sm uppercase tracking-[0.22em] text-[var(--muted)]">
           {about.greeting}
@@ -69,7 +69,7 @@ const getIcon = (name: string) => {
           {name}
         </h1>
         <p
-          class="mb-8 inline-flex border-b border-[color:color-mix(in_srgb,var(--accent)_35%,white)] pb-1 text-xl font-medium text-[var(--accent)] md:text-2xl"
+          class="mb-8 inline-flex border-b border-[color:color-mix(in_srgb,var(--accent)_40%,transparent)] pb-1 text-xl font-medium text-[var(--accent)] md:text-2xl"
         >
           {about.title}
         </p>
@@ -105,7 +105,7 @@ const getIcon = (name: string) => {
         <!-- Métricas -->
         <div class="mb-8 grid grid-cols-3 divide-x divide-[var(--line)] border-t border-b border-[var(--line)] py-5">
           <div class="pr-4 xl:pr-6">
-            <p class="text-2xl font-bold tabular-nums text-[var(--text)]">
+            <p class="text-2xl font-bold font-serif tabular-nums text-[var(--text)]">
               {about.metrics.experience}
             </p>
             <p class="mt-1 text-[10px] uppercase leading-tight tracking-[0.18em] text-[var(--muted)]">
@@ -113,7 +113,7 @@ const getIcon = (name: string) => {
             </p>
           </div>
           <div class="px-4 xl:px-6">
-            <p class="text-2xl font-bold tabular-nums text-[var(--text)]">
+            <p class="text-2xl font-bold font-serif tabular-nums text-[var(--text)]">
               {about.metrics.projects}
             </p>
             <p class="mt-1 text-[10px] uppercase leading-tight tracking-[0.18em] text-[var(--muted)]">
@@ -121,7 +121,7 @@ const getIcon = (name: string) => {
             </p>
           </div>
           <div class="pl-4 xl:pl-6">
-            <p class="text-2xl font-bold text-[var(--accent)]">
+            <p class="text-2xl font-bold font-serif text-[var(--accent)]">
               {about.metrics.focus}
             </p>
             <p class="mt-1 text-[10px] uppercase leading-tight tracking-[0.18em] text-[var(--muted)]">
@@ -138,7 +138,7 @@ const getIcon = (name: string) => {
                 href={link.url}
                 class={`inline-flex items-center gap-2 rounded-sm border px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] transition-colors ${
                   index === 0
-                    ? "border-[var(--accent)] bg-[var(--accent)] text-white hover:bg-[color:color-mix(in_srgb,var(--accent)_85%,black)]"
+                    ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--on-accent)] hover:bg-[color:color-mix(in_srgb,var(--accent)_85%,black)]"
                     : "border-[var(--line)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
                 }`}
                 target={
@@ -162,8 +162,8 @@ const getIcon = (name: string) => {
 
       <!-- Columna de foto (solo desktop) -->
       <div
-        class="hidden lg:block w-60 xl:w-68 shrink-0 fade-in-up"
-        style="animation-delay: 280ms"
+        class="hidden lg:block w-60 xl:w-68 shrink-0 reveal"
+        style="--reveal-delay: 280ms"
       >
         <div class="relative">
           <!-- Marco decorativo desplazado -->

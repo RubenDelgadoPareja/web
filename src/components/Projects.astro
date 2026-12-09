@@ -24,22 +24,27 @@ const { projects, title } = Astro.props;
   aria-labelledby="projects-heading"
 >
   <div class="mx-auto max-w-5xl px-6">
-    <h2
-      id="projects-heading"
-      class="mb-12 border-b border-[var(--line)] pb-4 text-4xl font-semibold text-[var(--text)] md:text-5xl fade-in-up"
-    >
-      {title.title}
-    </h2>
+    <div class="mb-12 border-b border-[var(--line)] pb-4 reveal">
+      <p class="mb-2 text-xs font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">
+        02
+      </p>
+      <h2
+        id="projects-heading"
+        class="text-4xl font-semibold text-[var(--text)] md:text-5xl"
+      >
+        {title.title}
+      </h2>
+    </div>
     {
       title.intro && (
-        <p class="mb-10 max-w-3xl text-lg leading-relaxed text-[var(--muted)] fade-in-up">
+        <p class="mb-10 max-w-3xl text-lg leading-relaxed text-[var(--muted)] reveal">
           {title.intro}
         </p>
       )
     }
     {
       projects.length === 0 ? (
-        <div class="rounded-sm border border-[var(--line)] bg-[var(--surface)] p-12 text-center fade-in-up">
+        <div class="rounded-sm border border-[var(--line)] bg-[var(--surface)] p-12 text-center reveal">
           <p class="text-lg text-[var(--muted)]">{title.comingSoon}</p>
           <p class="mt-2 text-sm text-[var(--muted)]">{title.workingOn}</p>
         </div>
@@ -47,13 +52,13 @@ const { projects, title } = Astro.props;
         <div class="grid gap-8 md:grid-cols-1">
           {projects.map((project, index) => (
             <article
-              class="group card-hover rounded-sm border border-[var(--line)] bg-[var(--surface)] p-8 fade-in-up"
-              style={`transition-delay: ${index * 0.1}s`}
+              class="group card-hover rounded-sm border border-[var(--line)] bg-[var(--surface)] p-8 reveal"
+              style={`--reveal-delay: ${index * 90}ms`}
             >
               <div class="mb-6 flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
                 <div>
                   <div class="mb-3 flex items-center gap-3">
-                    <span class="text-5xl font-semibold text-[color:color-mix(in_srgb,var(--accent)_26%,white)]">
+                    <span class="text-5xl font-semibold font-serif text-[var(--accent)] opacity-30">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span class="inline-flex rounded-sm border border-[var(--line)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
@@ -73,7 +78,7 @@ const { projects, title } = Astro.props;
                       href={project.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1.5 rounded-sm border border-[var(--accent)] bg-[var(--accent)] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[color:color-mix(in_srgb,var(--accent)_85%,black)]"
+                      class="inline-flex items-center gap-1.5 rounded-sm border border-[var(--accent)] bg-[var(--accent)] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--on-accent)] transition-colors hover:bg-[color:color-mix(in_srgb,var(--accent)_85%,black)]"
                     >
                       <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
