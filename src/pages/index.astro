@@ -42,6 +42,76 @@ const experience: ExperienceType[] = [
 
 const projects: Project[] = [
   {
+    id: "5",
+    label: "In development",
+    inProgress: true,
+    title: "ThreatFeed — Threat Intelligence Platform",
+    description:
+      "Personal project: a threat intelligence platform that ingests five public IoC feeds (abuse.ch, PhishTank, Blocklist.de, CERT.pl), normalizes and deduplicates them into PostgreSQL, and answers over a REST API: is this IP, domain, URL or hash known to be malicious — who says so, and since when?",
+    outcome:
+      "Phases 1–3 complete: five feeds ingest end to end through a distributed Celery + Redis stack, with lint, tests and Docker builds required on every push to a protected branch.",
+    highlights: [
+      "Idempotent ingestion: every indicator is deduplicated in PostgreSQL with a unique (type, value) constraint and upserts, so crashed or repeated runs are always safe to re-run.",
+      "Provenance per feed survives in a join table with first/last seen — 'who says so, and since when' — and listing state only changes after a complete, successful run.",
+      "Confidence scoring calibrated against the live store: medium and high are reserved for independent operators agreeing, so a single fresh source can never pass as corroboration.",
+      "Ops habits throughout: hashed API keys with per-key rate limits, versioned Redis caching on /check, GeoIP/ASN enrichment and nginx log matching over a streaming endpoint.",
+    ],
+    technologies: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Celery", "Redis", "Docker"],
+    github: "https://github.com/RubenDelgadoPareja/threatfeed",
+  },
+  {
+    id: "6",
+    label: "Security research",
+    title: "MCP Threat Observatory — AI Supply Chain Security",
+    description:
+      "Open-source observatory for the MCP (Model Context Protocol) supply chain: passive metadata collection, behavioural analysis in isolated network namespaces, and drift detection — every claim graded as evidence, not verdicts.",
+    outcome:
+      "Feature-complete at v0.4 and published under MIT with a live showcase, a full methodology — including a threat model of the instrument itself — and 45 tests in the analysis layer.",
+    highlights: [
+      "Every finding is graded observed vs inferred, with per-finding confidence and an explicit list of blind spots.",
+      "Behavioural mode executes MCP servers inside an isolated network namespace with seven canary credentials; a clean server produces zero findings, which is the point.",
+      "Immutable snapshots with SHA-256 body digests, rendered three ways: Markdown, JSON and STIX 2.1 with deterministic UUIDv5 identifiers.",
+      "Twelve checks mapped to the OWASP MCP Top 10, plus drift comparison that can gate CI with --fail-on-change.",
+    ],
+    technologies: ["TypeScript", "Python", "STIX 2.1", "Vitest"],
+    link: "https://rubendelgadopareja.github.io/mcp-threat-observatory/",
+    github: "https://github.com/RubenDelgadoPareja/mcp-threat-observatory",
+  },
+  {
+    id: "7",
+    label: "Personal project",
+    title: "Kepa — Local-first Habit Tracker",
+    description:
+      "Personal project: an offline-first habit tracker with no login and no server — binary and quantitative habits, streaks, and a contribution-style calendar, with all data living in IndexedDB.",
+    outcome:
+      "Deployed and usable end to end as an offline-first product: no account, no backend required.",
+    highlights: [
+      "Clean Architecture per module (habits, tracking, stats, categories): domain layers import nothing external and DI is manual via constructors.",
+      "MobX ViewModels connected through useViewModel with explicit didMount/willUnmount lifecycle — React components stay thin views.",
+      "Offline-first persistence with Dexie.js on IndexedDB: soft delete instead of hard deletes, so habits archive rather than vanish.",
+      "Stats computed locally: streaks, completion rates and a GitHub-style contribution calendar rendered with D3.",
+    ],
+    technologies: ["React 19", "TypeScript", "MobX", "Dexie.js", "D3.js", "Vite", "Vitest", "Tailwind CSS v4"],
+    link: "https://kepa-lyart.vercel.app",
+    github: "https://github.com/RubenDelgadoPareja/kepa",
+  },
+  {
+    id: "8",
+    label: "In development",
+    inProgress: true,
+    title: "Inspectra — Continuous Website Analysis SaaS",
+    description:
+      "SaaS platform in development for continuous website analysis: SEO, performance and security checks per site, built as a full-stack monorepo.",
+    outcome: "",
+    highlights: [
+      "Full-stack pnpm + Turborepo monorepo: Next.js 16 (App Router) frontend with Tailwind and shadcn/ui, NestJS 11 backend in Clean Architecture.",
+      "Shared TypeScript and ESLint presets across workspaces, with changes managed through OpenSpec proposals and specifications.",
+      "Designed for scheduled, repeatable analysis runs across three axes: SEO, performance and security.",
+    ],
+    technologies: ["Next.js", "NestJS", "TypeScript", "Turborepo", "Tailwind CSS v4"],
+    github: "https://github.com/RubenDelgadoPareja/inspectra",
+  },
+  {
     id: "0",
     label: "Personal project",
     title: "Formify — Visual form builder",

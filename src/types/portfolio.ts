@@ -18,6 +18,7 @@ export interface Project {
   technologies: string[];
   link?: string;
   github?: string;
+  inProgress?: boolean;
 }
 
 export interface ContactLink {

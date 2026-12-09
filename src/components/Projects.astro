@@ -61,7 +61,9 @@ const { projects, title } = Astro.props;
                     <span class="text-5xl font-semibold font-serif text-[var(--accent)] opacity-30">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span class="inline-flex rounded-sm border border-[var(--line)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+                    <span
+                      class={`inline-flex rounded-sm border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] ${project.inProgress ? "border-[color:color-mix(in_srgb,var(--accent)_45%,var(--line))] bg-[color:color-mix(in_srgb,var(--accent)_10%,transparent)] text-[var(--accent)]" : "border-[var(--line)] text-[var(--muted)]"}`}
+                    >
                       {project.label}
                     </span>
                   </div>
