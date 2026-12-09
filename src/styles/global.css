@@ -16,8 +16,12 @@
   --text: #151515;
   --muted: #5b564f;
   --line: #c9c4ba;
-  --accent: #c07830;
+  --accent: #2e6b4f;
   --on-accent: #ffffff;
+
+  /* Botones primarios — verde vivo con texto oscuro */
+  --accent-strong: #4fb380;
+  --on-accent-strong: #0e2a1b;
 
   /* Soft radial glows behind the page */
   --glow-a: #e6e3dc;
@@ -36,8 +40,11 @@ html.dark {
   --text: #ece7db;
   --muted: #a89e8c;
   --line: #3a342a;
-  --accent: #d68f45;
+  --accent: #7cc98e;
   --on-accent: #16130e;
+
+  --accent-strong: #7cc98e;
+  --on-accent-strong: #16130e;
 
   --glow-a: #221d13;
   --glow-b: #1f1a11;
